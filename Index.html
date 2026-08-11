@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cuadro de Escalamiento</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header__brand">
+    <span class="app-header__logo">CE</span>
+    <div>
+      <h1>Cuadro de Escalamiento</h1>
+      <p>Solicitud de aumento de línea de crédito</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <form id="form-escalamiento" novalidate>
+
+    <!-- ===== Encabezado del caso ===== -->
+    <section class="card case-banner">
+      <label for="caso">Identificador del caso</label>
+      <input type="text" id="caso" name="caso" placeholder="Ej. Caso T13" required>
+    </section>
+
+    <!-- ===== Datos del cliente ===== -->
+    <section class="card">
+      <h2 class="card__title">Datos del cliente</h2>
+
+      <div class="field">
+        <label for="cedula">Cédula del cliente</label>
+        <input type="text" id="cedula" name="cedula" placeholder="0-0000-0000" required>
+      </div>
+
+      <div class="field">
+        <label for="nombreCliente">Nombre del cliente</label>
+        <input type="text" id="nombreCliente" name="nombreCliente" placeholder="Nombre completo" required>
+      </div>
+
+      <div class="field">
+        <label for="sectorLaboral">Sector laboral</label>
+        <select id="sectorLaboral" name="sectorLaboral" required>
+          <option value="" disabled selected>Seleccione…</option>
+          <option value="PÚBLICO">Público</option>
+          <option value="PRIVADO">Privado</option>
+          <option value="INDEPENDIENTE">Independiente</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="tipoCliente">Tipo de cliente</label>
+        <select id="tipoCliente" name="tipoCliente" required>
+          <option value="" disabled selected>Seleccione…</option>
+          <option value="NUEVO">Nuevo</option>
+          <option value="RECURRENTE">Recurrente</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="planFinanciero">Plan financiero con que nació el cliente (Genesys)</label>
+        <input type="text" id="planFinanciero" name="planFinanciero" placeholder="Ej. CR2 - VIP Black">
+      </div>
+
+      <div class="field">
+        <label for="planSolicitaPrima">¿Este plan financiero solicita prima?</label>
+        <select id="planSolicitaPrima" name="planSolicitaPrima" required>
+          <option value="" disabled selected>Seleccione…</option>
+          <option value="SI">Sí</option>
+          <option value="NO">No</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="lineaCredito">Línea de crédito total del cliente (KYC → Genesys)</label>
+        <input type="number" inputmode="decimal" step="0.01" id="lineaCredito" name="lineaCredito" placeholder="₡0.00">
+      </div>
+
+      <div class="field">
+        <label for="colaborador">Nombre del colaborador que hace el escalamiento</label>
+        <input type="text" id="colaborador" name="colaborador" placeholder="Nombre del colaborador" required>
+      </div>
+    </section>
+
+    <!-- ===== Solicitud de aumento de línea ===== -->
+    <section class="card">
+      <h2 class="card__title card__title--accent">Solicitudes de aumento de línea</h2>
+
+      <div class="field field--highlight-blue">
+        <label for="flujoWafi">¿Se realizó flujo de aumento en WAFI?</label>
+        <select id="flujoWafi" name="flujoWafi" required>
+          <option value="" disabled selected>Seleccione…</option>
+          <option value="SI">Sí</option>
+          <option value="NO">No</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="articulo">¿Qué artículo desea llevar?</label>
+        <input type="text" id="articulo" name="articulo" placeholder="Ej. Moto, celular…">
+      </div>
+
+      <div class="field">
+        <label for="montoCompra">Monto total de compra (Rapiweb)</label>
+        <input type="number" inputmode="decimal" step="0.01" id="montoCompra" name="montoCompra" placeholder="₡0.00">
+      </div>
+
+      <div class="field">
+        <label for="disponibleCompra">¿Cuánto disponible de compra tiene? (RapiWeb)</label>
+        <input type="number" inputmode="decimal" step="0.01" id="disponibleCompra" name="disponibleCompra" placeholder="₡0.00">
+      </div>
+
+      <div class="field">
+        <label for="prima">¿Cuánta prima va a dar?</label>
+        <input type="number" inputmode="decimal" step="0.01" id="prima" name="prima" placeholder="₡0.00">
+      </div>
+
+      <div class="field field--calc">
+        <label for="pctPrima">% de prima sobre la compra <span class="tag-auto">auto</span></label>
+        <input type="number" inputmode="decimal" step="0.01" id="pctPrima" name="pctPrima" placeholder="0.00">
+      </div>
+
+      <div class="field">
+        <label for="cuotaRequerida">Cuota requerida</label>
+        <input type="number" inputmode="decimal" step="0.01" id="cuotaRequerida" name="cuotaRequerida" placeholder="₡0.00">
+      </div>
+
+      <div class="field field--calc">
+        <label for="aumentoSolicitado">¿Cuánto es el aumento solicitado? <span class="tag-auto">auto</span></label>
+        <input type="number" inputmode="decimal" step="0.01" id="aumentoSolicitado" name="aumentoSolicitado" placeholder="₡0.00">
+      </div>
+
+      <div class="field field--calc">
+        <label for="pctAumento">% de aumento solicitado <span class="tag-auto">auto</span></label>
+        <input type="number" inputmode="decimal" step="0.01" id="pctAumento" name="pctAumento" placeholder="0.00">
+      </div>
+
+      <div class="field field--highlight-yellow">
+        <label for="ingresosKyc">Ingresos documentados en KYC (Genesys)</label>
+        <input type="number" inputmode="decimal" step="0.01" id="ingresosKyc" name="ingresosKyc" placeholder="₡0.00">
+      </div>
+
+      <div class="field">
+        <label for="ingresoActual">¿Cuál es su ingreso actual?</label>
+        <input type="number" inputmode="decimal" step="0.01" id="ingresoActual" name="ingresoActual" placeholder="₡0.00">
+      </div>
+
+      <div class="field">
+        <label for="justificaIngreso">¿Cómo justifica su ingreso actual? (Orden, constancia, estados, etc.)</label>
+        <input type="text" id="justificaIngreso" name="justificaIngreso" placeholder="Ej. Orden patronal">
+      </div>
+    </section>
+
+    <!-- ===== Cliente recurrente ===== -->
+    <section class="card">
+      <h2 class="card__title card__title--blue">Si es cliente recurrente</h2>
+
+      <div class="field">
+        <label for="cuentasCanceladas">¿Cuántas cuentas tiene canceladas? (Genesys)</label>
+        <input type="number" inputmode="numeric" step="1" id="cuentasCanceladas" name="cuentasCanceladas" placeholder="0">
+      </div>
+
+      <div class="field">
+        <label for="atrasos30">¿En sus cuentas tiene atrasos mayores a 30 días? (Genesys)</label>
+        <select id="atrasos30" name="atrasos30">
+          <option value="" disabled selected>Seleccione…</option>
+          <option value="SI">Sí</option>
+          <option value="NO">No</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cuentaProximaCancelar">¿Tiene alguna cuenta próxima a cancelar? (4 meses o menos)</label>
+        <select id="cuentaProximaCancelar" name="cuentaProximaCancelar">
+          <option value="" disabled selected>Seleccione…</option>
+          <option value="SI">Sí</option>
+          <option value="NO">No</option>
+        </select>
+      </div>
+
+      <div class="field field--highlight-blue">
+        <label for="comentarios">Comentarios adicionales</label>
+        <textarea id="comentarios" name="comentarios" rows="4" placeholder="Escriba aquí observaciones del caso…"></textarea>
+      </div>
+    </section>
+
+    <p class="status-msg" id="statusMsg" aria-live="polite"></p>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn--ghost" id="btnClear">Limpiar</button>
+      <button type="button" class="btn btn--secondary" id="btnPreview">Vista previa</button>
+      <button type="button" class="btn btn--primary" id="btnExport">Exportar PDF</button>
+    </div>
+
+  </form>
+</main>
+
+<!-- ===== Modal de vista previa / documento imprimible ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal__toolbar">
+      <h2>Vista previa</h2>
+      <div class="modal__toolbar-actions">
+        <button type="button" class="btn btn--primary btn--sm" id="btnExportFromPreview">Exportar PDF</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="btnClosePreview">Cerrar</button>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div id="pdfDocument" class="pdf-doc"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
