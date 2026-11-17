@@ -11,15 +11,15 @@
 
 ### ¿Qué es?
 
-Es una herramienta interna tipo prototipo: el colaborador completa los datos del cliente y de la solicitud de aumento de línea, el formulario calcula los porcentajes y montos principales, arma una vista previa con formato de documento y permite descargarla en PDF.
+Es un formulario de una sola página que sirve como plantilla para registrar una solicitud de aumento de línea de crédito: se completan los datos del cliente y de la solicitud, el formulario calcula los porcentajes y montos principales, arma una vista previa con formato de documento y permite descargarla en PDF.
 
-Está pensada para el flujo de escalamiento de una operación de tienda en Costa Rica, donde se consultan datos en sistemas como WAFI, Genesys, Rapiweb y KYC; esos nombres aparecen solo como referencia en las etiquetas del formulario.
+Es un ejemplo genérico de flujo comercial: los nombres de sistemas y de campos que aparecen en las etiquetas son ilustrativos y no corresponden a integraciones reales.
 
 ### Características
 
-- Encabezado del caso con identificador (por ejemplo, "Caso T13").
-- Datos del cliente: cédula, nombre, sector laboral (público, privado, independiente), tipo de cliente (nuevo o recurrente), plan financiero, si el plan solicita prima, línea de crédito total y colaborador que realiza el escalamiento.
-- Sección de solicitud: si se realizó el flujo en WAFI, artículo deseado, monto total de compra, disponible de compra, prima, cuota requerida, ingresos documentados en KYC, ingreso actual y justificación del ingreso.
+- Encabezado con un identificador de caso.
+- Datos del cliente: identificación, nombre, sector laboral (público, privado, independiente), tipo de cliente (nuevo o recurrente), plan financiero, si el plan solicita prima, línea de crédito total y colaborador que realiza la solicitud.
+- Sección de solicitud: artículo deseado, monto total de compra, disponible de compra, prima, cuota requerida, ingreso documentado, ingreso actual y justificación del ingreso.
 - Cálculo automático de tres campos mientras se escribe:
   - `% de prima` = prima / monto de compra × 100.
   - `aumento solicitado` = monto de compra − disponible de compra.
@@ -29,7 +29,7 @@ Está pensada para el flujo de escalamiento de una operación de tienda en Costa
 - Autoguardado en `localStorage` en cada cambio del formulario y restauración del borrador al abrir la página (clave `escalamiento_borrador_v1`).
 - Botón **Limpiar** con confirmación: reinicia el formulario y elimina el borrador guardado.
 - Botón **Vista previa** que abre un modal con el documento armado: encabezado por caso, secciones, filas etiqueta/valor y el texto "Sin dato" en los campos vacíos.
-- Exportación a **PDF** con html2canvas + jsPDF en hoja A4, con salto de página automático cuando el contenido excede la altura y nombre de archivo `Escalamiento_<caso>_<cédula>.pdf`.
+- Exportación a **PDF** con html2canvas + jsPDF en hoja A4, con salto de página automático cuando el contenido excede la altura y nombre de archivo `Escalamiento_<caso>_<identificación>.pdf`.
 - Formato de moneda en colones costarricenses (`₡`, locale `es-CR`) y porcentajes con dos decimales.
 - Mensajes de estado con `aria-live` para avisar cuándo se genera el PDF o se limpia el formulario.
 - Interfaz responsive, con ancho máximo de 680 px y ajustes desde 560 px.
@@ -63,26 +63,26 @@ No hay instalación, build ni dependencias locales. Si prefieres servirlo por HT
 
 - **Los datos viven solo en el navegador.** No hay backend, base de datos ni sincronización entre dispositivos: el autoguardado usa `localStorage`.
 - **Un único borrador por navegador.** El siguiente caso sobrescribe al anterior; no hay historial de solicitudes.
-- El borrador incluye cédula, ingresos y otros datos personales y financieros **sin cifrar**. En equipos compartidos conviene usar "Limpiar" al terminar.
+- El borrador incluye identificación, ingresos y otros datos personales y financieros **sin cifrar**. En equipos compartidos conviene usar "Limpiar" al terminar.
 - El PDF es una **captura de imagen** del documento (html2canvas), así que el texto no es seleccionable ni buscable y la nitidez depende de la escala del navegador.
 - Si el CDN no carga, el formulario sigue funcionando, pero la exportación a PDF falla y muestra un mensaje de error.
 - El formulario usa `novalidate` y todos los botones son `type="button"`: los atributos `required` no bloquean nada, la validación real es manual.
 - El repositorio incluye dos archivos de entrada con distinta capitalización (`Index.html` e `index.html`). En sistemas de archivos insensibles a mayúsculas (Windows, macOS) solo se conserva una copia al clonar. Para publicarlo en un hosting estático conviene dejar un único `index.html` en minúsculas.
-- El proyecto no se integra con WAFI, Genesys, Rapiweb ni KYC; esos sistemas solo se mencionan en las etiquetas.
+- El proyecto no se integra con ningún sistema externo: los nombres que aparecen en las etiquetas son referencias de ejemplo.
 
 ## English
 
 ### What is it?
 
-An internal prototype tool: the user fills in the customer's data and the credit-line increase request, the form computes the main amounts and percentages, builds a document-style preview and lets the user download it as a PDF.
+A single-page form that serves as a template for registering a credit-line increase request: the user fills in the customer's data and the request details, the form computes the main amounts and percentages, builds a document-style preview and lets the user download it as a PDF.
 
-It is meant for the escalation workflow of a retail operation in Costa Rica, where data is checked in systems such as WAFI, Genesys, Rapiweb and KYC. Those names appear only as references in the form labels.
+It is a generic example of a sales workflow: the system names and field labels it shows are illustrative and do not correspond to real integrations.
 
 ### Features
 
-- Case header with an identifier (for example, "Caso T13").
-- Customer data: ID number, name, employment sector (public, private, self-employed), customer type (new or returning), financial plan, whether the plan requires a down payment, total credit line and the employee submitting the escalation.
-- Request section: whether the WAFI flow was completed, desired item, total purchase amount, available purchase balance, down payment, required installment, KYC-documented income, current income and income justification.
+- Header with a case identifier.
+- Customer data: ID number, name, employment sector (public, private, self-employed), customer type (new or returning), financial plan, whether the plan requires a down payment, total credit line and the employee submitting the request.
+- Request section: desired item, total purchase amount, available purchase balance, down payment, required installment, documented income, current income and income justification.
 - Three fields calculated as you type:
   - `down payment %` = down payment / purchase amount × 100.
   - `requested increase` = purchase amount − available balance.
@@ -131,7 +131,7 @@ There is no installation, build step or local dependency. If you prefer serving 
 - If the CDN fails to load, the form still works, but PDF export fails and shows an error message.
 - The form uses `novalidate` and every button is `type="button"`: the `required` attributes block nothing, so validation is effectively manual.
 - The repository contains two entry files with different capitalization (`Index.html` and `index.html`). Case-insensitive file systems (Windows, macOS) keep only one copy when cloning. Before publishing to static hosting, keep a single lowercase `index.html`.
-- The project does not integrate with WAFI, Genesys, Rapiweb or KYC; those systems are only mentioned in the labels.
+- The project does not integrate with any external system: the names shown in the labels are example references.
 
 ---
 
