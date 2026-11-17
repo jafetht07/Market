@@ -7,7 +7,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Estado](https://img.shields.io/badge/estado-prototipo-informational)
 
-## 🇪🇸 Español
+## Español
 
 ### ¿Qué es?
 
@@ -70,7 +70,7 @@ No hay instalación, build ni dependencias locales. Si prefieres servirlo por HT
 - El repositorio incluye dos archivos de entrada con distinta capitalización (`Index.html` e `index.html`). En sistemas de archivos insensibles a mayúsculas (Windows, macOS) solo se conserva una copia al clonar. Para publicarlo en un hosting estático conviene dejar un único `index.html` en minúsculas.
 - El proyecto no se integra con WAFI, Genesys, Rapiweb ni KYC; esos sistemas solo se mencionan en las etiquetas.
 
-## 🇬🇧 English
+## English
 
 ### What is it?
 
